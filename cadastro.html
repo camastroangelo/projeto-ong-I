@@ -4,22 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doação</title>
-    <link rel="icon" href="imagens/favicon.ong.png" type="image/png">
+    <link rel="icon" href="imagens/favicon.png" type="image/png"> 
     <link rel="stylesheet" href="css/style.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <header>
-              <h1>Anjos de Pelo</h1>
-        <nav>
-            <ul style="list-style: none; display: flex; gap: 20px;">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="projeto.html">Projetos</a></li>
-                <li><a href="cadastro.html">Doação</a></li>
-            </ul>
-        </nav>
-        <hr>
-    </header>
+<header>
+  <div class="logo-titulo">
+    <button id="modo-escuro" aria-label="Alternar modo escuro">🌓</button>
+    <img src="imagens/favicon.png" alt="Logo Anjos de Pelo" width="100">
+    <h1 class="titulo-anjos">Anjos de Pelo</h1>
+  </div>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="menu-toggle-label">☰</label>
+
+  <nav class="menu-direita">
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="projeto.html">Projetos</a></li>
+      <li><a href="cadastro.html">Doação</a></li>
+    </ul>
+  </nav>
+</header>
 
     <main>
         <h2>Faça Parte Dessa Corrente do Bem</h2>
@@ -28,11 +36,15 @@
             Cada doação ajuda a alimentar, tratar, vacinar e dar um novo lar aos nossos amigos de quatro patas.  
             Junte-se a nós e seja também um <strong>Anjo de Pelo</strong>!
         </p>
-        <img src="imagens/Doacao.png" alt="Lambida de cachorro" width="400">
+       <picture>
+        <source media="(max-width:768px)" srcset="imagens/adocao-mobile.png">
+        <source media="(min-width:769px)" srcset="imagens/adocao.png">
+        <img src="imagens/adocao.png" alt="Mãos segurando um coração com patas de cachorro">  
+        </picture>
 
         <section>
             <h3>Formulário de Doação</h3>
-            <form action="#" method="post" style="display: flex; flex-direction: column; max-width: 600px;">
+            <form class="form-doacao" action="#" method="post">
 
                 <fieldset>
                     <legend>Informações Pessoais</legend>
@@ -118,25 +130,40 @@
                 <label for="mensagem">Mensagem (opcional):</label>
                 <textarea id="mensagem" name="mensagem" rows="4"></textarea>
                 </fieldset>
-
-                <button type="submit" style="margin-top: 10px; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Doar Agora</button>
+                <button type="submit" class="btn-doar">Doar Agora</button>
             </form>
             </section>
+            </main>
        
+    <footer class="contato">
+        <h3>Conecte-se</h3>
 
-            <section>   
-            <h3>Outras formas de ajudar</h3>
-            <p>Além do formulário de doação, você pode contribuir de outras maneiras:</p>
-            <ul>
-                <li>Doação de ração e suprimentos: Entre em contato conosco para saber onde entregar os itens.</li>
-                <li>Voluntariado: Junte-se à nossa equipe de voluntários e ajude em eventos e cuidados com os animais.</li>
-                <li>Divulgação: Compartilhe nossas campanhas nas redes sociais para aumentar nosso alcance.</li>
-            </ul>               
-        </section>  
- </main>   
- <footer>
-            <hr>
-            <p>&copy; 2025 Anjos de Pelo. Todos os direitos reservados.</p>
-        </footer>   
+        <div class="contato-container">
+            <div class="contato-item">
+                <span class="icone">📧</span>
+                <div>
+                    E-mail:<br>
+                    <a href="mailto:contato@anjosdepelo.org">contato@anjosdepelo.org</a>
+                </div>
+            </div>
+
+            <div class="contato-item">
+                <span class="icone">📞</span>
+                <div>
+                    Telefone: <br>
+                    <a href="tel:11987654321">(11) 98765-4321</a>
+                </div>
+            </div>
+
+            <div class="contato-item">
+                <span class="icone">📍</span>
+                <div>
+                    Endereço:<br>
+                    <address>Rua das Flores, 123 — São Paulo, SP</address>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="js/app.js"></script>
 </body>
 </html>

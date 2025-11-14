@@ -1,0 +1,641 @@
+/*  Variáveis do Design System */
+:root {
+  /* Cores */
+  --cor-primaria: rgba(237, 169, 43, 0.835);
+  --cor-secundaria: rgb(238, 58, 69);
+  --cor-fundo: rgb(242, 247, 242);
+  --cor-texto: rgb(34, 34, 34);
+  --cor-destaque: rgb(237, 168, 43);
+  --cor-clara: rgba(241, 196, 111, 0.82);
+  --cor-media: rgba(237, 169, 43, 0.325);
+  --cor-erro: rgb(201, 76, 76);
+
+  /* Transições */
+  --transicao-rapida: 0.3s ease;
+  --cor-link-hover: var(--cor-secundaria);
+  --cor-alerta: var(--cor-secundaria);
+
+  /* Tipografia */
+  --tamanho-h1: 3rem;
+  --tamanho-h2: 2.2rem;
+  --tamanho-h3: 1.5rem;
+  --tamanho-h4: 1.3rem;
+  --tamanho-p: 1rem;
+  --tamanho-pequeno: 0.875rem;
+
+  /* Espaçamento modular (8px base) */
+  --esp-0_5: 4px;
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 48px;
+  --esp-6: 64px;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Títulos */
+h1 {
+  font-size: var(--tamanho-h1);
+  color: var(--cor-secundaria);
+  margin-bottom: var(--esp-3);
+  text-align: center;
+}
+
+h2 {
+  font-size: var(--tamanho-h2);
+  color: var(--cor-secundaria);
+  margin-bottom: var(--esp-2);
+  text-align: center;
+}
+
+h3 {
+  font-size: var(--tamanho-h3);
+  color: var(--cor-destaque);
+  margin-bottom: var(--esp-2);
+  text-align: center;
+}
+
+h4 {
+  font-size: var(--tamanho-h4);
+  color: var(--cor-destaque);
+  margin-bottom: 12px;
+}
+
+p, li {
+  font-size: var(--tamanho-p);
+}
+
+/* Links */
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  transition: var(--transicao-rapida);
+}
+
+a:hover, a:focus {
+  color: var(--cor-link-hover);
+  text-decoration: underline;
+  outline: none;
+}
+
+/* HEADER */
+header {
+  background-color: var(--cor-clara);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-3) var(--esp-5);
+  border-bottom: 3px solid var(--cor-destaque);
+  flex-wrap: wrap;
+}
+
+/* Agrupamento da logo e do título */
+.logo-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--esp-2);
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.logo-titulo img {
+  width: 100px;
+  height: auto;
+}
+
+.titulo-anjos {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  color: var(--cor-secundaria);
+  text-align: center;
+}
+
+/* Menu à direita */
+.menu-direita {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: var(--esp-3);
+  align-items: center;
+}
+
+.menu a {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--cor-destaque);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+/* Menu Hambúrguer */
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle-label {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  background-color: var(--cor-secundaria);
+}
+
+#menu-toggle:checked + .menu-toggle-label + nav .menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  background-color: var(--cor-clara);
+  padding: var(--esp-2) 0;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+    flex-direction: column;
+    gap: var(--esp-2);
+    width: 100%;
+    background-color: var(--cor-clara);
+    padding: var(--esp-2) 0;
+  }
+
+  .menu-toggle-label {
+    display: block;
+    position: absolute;
+    right: var(--esp-4);
+    top: var(--esp-3);
+    z-index: 10;
+  }
+
+  .menu-toggle:checked + .menu {
+    display: flex;
+  }
+}
+
+/* Carrossel*/
+.carrossel {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 900px;
+  position: relative;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.slides input {
+  display: none;
+}
+
+.imagens {
+  display: flex;
+  width: 300%;
+  transition: transform 0.6s ease;
+}
+
+.imagens img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+}
+
+picture img {
+  display: block;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto 50px auto; /* aumentei o espaço abaixo */
+  border-radius: 12px;
+  margin-top: 60px;
+}
+
+/* Controle da posição via radio */
+#slide1:checked ~ .imagens {
+  transform: translateX(0);
+}
+
+#slide2:checked ~ .imagens {
+  transform: translateX(-33.333%);
+}
+
+#slide3:checked ~ .imagens {
+  transform: translateX(-66.666%);
+}
+
+/* Navegação do Carrossel */
+.navegacao {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.navegacao label {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--cor-clara);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#slide1:checked ~ .navegacao label[for="slide1"],
+#slide2:checked ~ .navegacao label[for="slide2"],
+#slide3:checked ~ .navegacao label[for="slide3"] {
+  background-color: var(--cor-secundaria);
+}
+
+
+
+/* Cards e Grid */
+
+.cards-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-6);
+  margin-top: 60px;
+}
+  .card {
+  flex: 1; 
+  min-width: 280px; 
+  max-width: 350px;
+  background-color: white;
+  border: 2px solid var(--cor-media);
+  border-radius: 10px; padding: var(--esp-3);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+     }
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-destaque);
+}
+
+.card img {
+  width: 100px;
+  height: auto;
+  margin-bottom: var(--esp-2);
+}
+
+/* Responsividade dos cards */
+@media (max-width: 1024px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: var(--esp-2);
+  }
+}
+  
+
+/* Cards de Projetos - Grid de 12 colunas */
+.cards-projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card-projeto {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card-projeto:hover {
+  transform: translateY(-5px);
+}
+
+.card-projeto img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Badges e Tags */
+.badge {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: var(--tamanho-pequeno);
+  margin: 2px;
+}
+
+.tag {
+  display: inline-block;
+  background-color: var(--cor-secundaria);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: var(--tamanho-pequeno);
+  margin: 2px;
+}
+
+/*  Formulários*/
+
+form {
+ max-width: 600px;
+}
+
+.form-doacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3); /* Espaçamento entre os fieldsets e inputs */
+  max-width: 600px;
+  margin: var(--esp-4) auto;
+  background-color: white;
+  padding: var(--esp-3);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-doacao fieldset {
+  border: 1px solid var(--cor-media);
+  border-radius: 8px;
+  padding: var(--esp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.form-doacao label {
+  font-weight: bold;
+  margin-bottom: var(--esp-1);
+}
+
+.form-doacao input,
+.form-doacao select,
+.form-doacao textarea {
+  width: 100%;
+  padding: var(--esp-1);
+  border-radius: 6px;
+  border: 1px solid var(--cor-media);
+  font-size: var(--tamanho-p);
+  box-sizing: border-box;
+}
+
+/* Ajuste específico para o valor da doação e a mensagem ficarem em linhas separadas */
+#valor,
+#mensagem {
+  margin-bottom: var(--esp-2);
+}
+
+/* Botão Doar */
+.btn-doar {
+  background-color: var(--cor-secundaria);
+  color: white;
+  border: 1px solid var(--cor-secundaria);
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin: var(--esp-3) auto var(--esp-6) auto;
+  transition: 0.3s;
+  display: block;
+}
+
+.btn-doar:hover,
+.btn-doar:focus {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  outline: none;
+}
+
+/* Responsividade do formulário */
+@media (max-width: 480px) {
+  .form-doacao {
+    padding: var(--esp-2);
+  }
+
+  .form-doacao input,
+  .form-doacao select,
+  .form-doacao textarea {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mensagem Final após Doação */
+.mensagem-final {
+  text-align: center;
+  margin: var(--esp-6) auto;
+  color: var(--cor-fundo);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s;
+} 
+
+.mensagem-final .btn-doar {
+  margin-top: var(--esp-4);
+}
+
+.orientacoes {
+  text-align: center;
+  margin: var(--esp-6) auto;
+  color: var(--cor-fundo);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1.2rem;
+} 
+
+
+/* Rodapé*/
+footer.contato {
+  background-color: var(--cor-clara);
+  border-top: 3px solid var(--cor-primaria);
+  color: var(--cor-secundaria);
+  text-align: center;
+  padding: 2.5rem 1rem;
+  margin-top: var(--esp-6);
+  box-shadow: none; /* remove a sombra */
+  border-radius: 0; /* remove o contorno arredondado */
+}
+
+.contato-container {
+  display: flex;
+  flex-direction: column; /* força o alinhamento vertical */
+  align-items: center;
+  gap: 1rem;
+}
+
+.contato-item {
+  border: none;
+  background: none;
+  text-align: center;
+  color: var(--cor-texto  );
+}
+
+.icone {
+  display: block;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+
+/* Extra small (mobile) */
+@media (max-width: 480px){
+  .imagens img { height: 200px; }
+  .card-projeto { grid-column: span 12; }
+}
+
+/* Small (tablet) */
+@media (max-width: 768px){
+  header { flex-direction: column; text-align: center; }
+  .menu-toggle-label { display: block; }
+  .menu { display: none; }
+  .imagens img { height: 300px; }
+  .cards-container { flex-direction: column; align-items: center; }
+}
+
+/* Medium */
+@media (max-width: 992px){
+  .card-projeto { grid-column: span 6; }
+}
+
+/* Large */
+@media (max-width: 1200px){
+  .card-projeto { grid-column: span 4; }
+}
+
+/* Extra Large */
+@media (max-width: 1400px){
+  .card-projeto { grid-column: span 3; }
+}
+
+/*Espaçamento geral das seções e textos */
+main, section {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 768px) {
+  main, section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+.mensagem-boas-vindas {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  margin-top: var(--esp-3);
+  margin-bottom: var(--esp-3);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== MODO ESCURO ======== */
+
+body.modo-escuro {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+/* Cabeçalho e rodapé */
+body.modo-escuro header,
+body.modo-escuro footer {
+  background-color: #1e1e1e;
+  color: #fff;
+  border-color: #333;
+}
+
+/* Links e botões */
+body.modo-escuro a {
+  color: #ffd35c;
+}
+
+body.modo-escuro a:hover {
+  color: #f0c265;
+}
+
+body.modo-escuro .btn-doar {
+  background-color: #333;
+  border-color: #555;
+  color: #ffd35c;
+}
+
+body.modo-escuro .btn-doar:hover {
+  background-color: #555;
+}
+
+/* Cards, main e seções */
+body.modo-escuro .card,
+body.modo-escuro .card-projeto,
+body.modo-escuro main,
+body.modo-escuro section,
+body.modo-escuro form {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+  border-color: #333;
+}
+
+/* Títulos e destaques */
+body.modo-escuro h1,
+body.modo-escuro h2,
+body.modo-escuro h3 {
+  color: #ffd35c;
+}
+
+/* Menu de navegação */
+body.modo-escuro nav a {
+  color: #fff;
+}
+
+body.modo-escuro nav a:hover {
+  color: #f0c265;
+}
