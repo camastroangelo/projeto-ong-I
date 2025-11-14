@@ -211,4 +211,8 @@ Projeto desenvolvido exclusivamente para fins educacionais.
 
 🔗 Repositório Oficial
 
+<<<<<<< HEAD
 👉 https://github.com/camastroangelo/projeto-ong-I
+=======
+👉 https://github.com/camastroangelo/projeto-ong-I
+>>>>>>> 8c6cbaca39d69871a6a9f80029e7420dea3daa09
